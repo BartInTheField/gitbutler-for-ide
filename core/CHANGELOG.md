@@ -12,6 +12,9 @@ this file. On release, the Unreleased section becomes the release body.
 
 ### Internal improvements
 
+- Upgrade the Kotlin Gradle plugin from 2.1.20 to 2.4.21 (GHSA-r937-wjx7-w2jp, unsafe
+  deserialization in the Kotlin build cache) and move the JS target off the deprecated `js(IR)` DSL.
+
 ## 2026.9.23.1 / 2026.9.23.2 - 2026-09-23
 
 ### Features
