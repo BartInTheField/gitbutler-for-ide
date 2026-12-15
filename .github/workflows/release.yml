@@ -25,7 +25,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - run: ./gradlew :core:allTests :jetbrains:test :jetbrains:buildPlugin :core:jsNodeProductionLibraryDistribution --no-daemon
 
@@ -60,7 +60,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Compute versions and release plan
         run: |

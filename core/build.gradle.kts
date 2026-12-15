@@ -19,7 +19,7 @@ kotlin {
 
     jvm()
 
-    js(IR) {
+    js {
         outputModuleName.set("gitbutler-core")
         nodejs()
         binaries.library()

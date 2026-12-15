@@ -13,6 +13,11 @@ release body.
 
 ### Internal improvements
 
+- Fix dev-dependency security advisories: `@vscode/vsce` 4.1.1, `esbuild` 0.28.2,
+  `testcontainers` 12.2.3, `mocha` 12, plus `npm audit fix` (`cross-spawn`, `protobufjs`,
+  `ws`, `js-yaml`, `qs` and others). CI and release now run on Node 24, which vsce 4 and
+  testcontainers 12 require.
+
 ## 2026.9.23.2 - 2026-09-23
 
 ### Features
