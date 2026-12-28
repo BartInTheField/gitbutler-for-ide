@@ -13,6 +13,9 @@ release body.
 
 ### Internal improvements
 
+- The VSCodium UI e2e job looks up the latest VSCodium release with the workflow's GitHub token,
+  so GitHub's rate limit for anonymous API calls no longer fails it with HTTP 403.
+
 ## 2026.9.23.2 - 2026-09-23
 
 ### Features
