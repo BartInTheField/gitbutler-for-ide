@@ -17,6 +17,7 @@ release body.
   `testcontainers` 12.2.3, `mocha` 12, plus `npm audit fix` (`cross-spawn`, `protobufjs`,
   `ws`, `js-yaml`, `qs` and others). CI and release now run on Node 24, which vsce 4 and
   testcontainers 12 require.
+- Update `semver` to 7.8.6 (GHSA-rfgr-cjwv-66j6) and run the e2e container on Node 24, like CI.
 
 ## 2026.9.23.2 - 2026-09-23
 

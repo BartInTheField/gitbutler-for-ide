@@ -1,7 +1,7 @@
 # Hermetic environment for the VSCode core e2e: Node (to run the compiled gitbutler-core
 # JS package) plus the REAL `but` CLI. Mirrors the JetBrains integration-test image.
 # libdbus-1-3 is REQUIRED — the `but` binary fails to load without it.
-FROM node:20-bookworm-slim
+FROM node:24-bookworm-slim
 
 RUN apt-get update && \
     apt-get install -y curl ca-certificates git libdbus-1-3 && \
