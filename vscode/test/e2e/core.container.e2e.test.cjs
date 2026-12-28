@@ -45,9 +45,11 @@ before(async () => {
     .withCommand(['sleep', 'infinity'])
     .start();
 
+  // `but` only checks out gitbutler/workspace once a branch is applied explicitly. Without
+  // --json it also starts a background sync that can fail the apply with "database is locked".
   await exec(
     'mkdir -p /work && cd /work && git init -q -b main . && echo hello > a.txt && ' +
-      'git add -A && git commit -qm init && but setup --init && echo change >> a.txt',
+      'git add -A && git commit -qm init && git branch seed && but apply seed --json && echo change >> a.txt',
   );
 });
 

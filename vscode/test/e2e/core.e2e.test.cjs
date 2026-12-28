@@ -39,8 +39,8 @@ function unwrap(jsonStr) {
 
 let repo;
 
-/** Creates a throwaway GitButler workspace, mirroring the JetBrains `freshRepo` helper. */
-function freshWorkspace(prefix) {
+/** Creates a throwaway repo without branches, mirroring the JetBrains `freshRepo` helper. */
+function freshRepo(prefix) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
   const git = (...a) => execFileSync('git', a, { cwd: dir, stdio: 'ignore' });
   git('init', '-q', '-b', 'main', '.');
@@ -49,7 +49,6 @@ function freshWorkspace(prefix) {
   fs.writeFileSync(path.join(dir, 'a.txt'), 'hello\n');
   git('add', '-A');
   git('commit', '-qm', 'init');
-  execFileSync('but', ['setup', '--init'], { cwd: dir, stdio: 'ignore' });
   return dir;
 }
 
@@ -63,8 +62,11 @@ before(() => {
   fs.writeFileSync(path.join(repo, 'a.txt'), 'hello\n');
   git('add', '-A');
   git('commit', '-qm', 'init');
-  // Turn the plain git repo into a GitButler workspace (checks out gitbutler/workspace).
-  execFileSync('but', ['setup', '--init'], { cwd: repo, stdio: 'ignore' });
+  // Applying a branch turns the plain git repo into a GitButler workspace (checks out
+  // gitbutler/workspace). Without --json, `but` also starts a background sync that can fail
+  // the apply with "database is locked".
+  git('branch', 'seed');
+  execFileSync('but', ['apply', 'seed', '--json'], { cwd: repo, stdio: 'ignore' });
 });
 
 after(() => {
@@ -104,7 +106,7 @@ test('commit routes a real change onto a virtual branch', { skip }, async () => 
 });
 
 test('newBranch creates a real, empty virtual branch', { skip }, async () => {
-  const dir = freshWorkspace('gb-e2e-newbranch-');
+  const dir = freshRepo('gb-e2e-newbranch-');
   try {
     const gb = new GitButlerCore(dir);
     unwrap(await gb.newBranch('feature-new'));
@@ -122,7 +124,7 @@ test('newBranch creates a real, empty virtual branch', { skip }, async () => {
 });
 
 test('newBranch refuses a name git would reject, without touching the workspace', { skip }, async () => {
-  const dir = freshWorkspace('gb-e2e-badname-');
+  const dir = freshRepo('gb-e2e-badname-');
   try {
     const gb = new GitButlerCore(dir);
     // The core validates locally (ButBranch.newBranchNameError) and never spawns `but`,

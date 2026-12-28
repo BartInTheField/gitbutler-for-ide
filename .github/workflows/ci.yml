@@ -86,7 +86,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - run: ./gradlew :core:jsNodeProductionLibraryDistribution --no-daemon
 
@@ -112,7 +112,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       # `but` on the runner so the UI test can seed a real GitButler workspace.
       - run: curl -fsSL https://gitbutler.com/install.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"

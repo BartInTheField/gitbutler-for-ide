@@ -6,8 +6,8 @@
 // Plugin versions are declared here once (apply false) so the Kotlin plugin is loaded a
 // single time for the whole build; the modules apply them without a version.
 plugins {
-    kotlin("multiplatform") version "2.1.20" apply false
-    kotlin("jvm") version "2.1.20" apply false
-    kotlin("plugin.serialization") version "2.1.20" apply false
+    kotlin("multiplatform") version "2.4.21" apply false
+    kotlin("jvm") version "2.4.21" apply false
+    kotlin("plugin.serialization") version "2.4.21" apply false
     id("org.jetbrains.intellij.platform") version "2.6.0" apply false
 }

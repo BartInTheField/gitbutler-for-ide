@@ -21,7 +21,10 @@ function seedPopulatedWorkspace(): string {
   fs.writeFileSync(path.join(dir, 'README.md'), '# demo\n');
   git('add', '-A');
   git('commit', '-qm', 'init');
-  but('setup', '--init');
+  // Applying a branch is what checks out gitbutler/workspace. Without --json, `but` also
+  // starts a background sync that can fail the apply with "database is locked".
+  git('branch', 'seed');
+  but('apply', 'seed', '--json');
 
   // Commit one file onto a virtual branch, leave another change unassigned.
   fs.writeFileSync(path.join(dir, 'feature.ts'), 'export const hello = 1;\n');

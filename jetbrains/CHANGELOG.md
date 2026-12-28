@@ -12,6 +12,10 @@ this file. On release, the Unreleased section becomes the release body.
 
 ### Internal improvements
 
+- Build with Kotlin 2.4.21 (GHSA-r937-wjx7-w2jp). The Plugin Verifier still reports the plugin
+  compatible with IntelliJ 2025.1.
+- Move the CLI integration tests to `but` 0.23 (`but init --commit`, `but branch new --above`).
+
 ## 2026.9.23.1 - 2026-09-23
 
 ### Features
