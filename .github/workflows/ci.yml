@@ -119,8 +119,11 @@ jobs:
 
       # VSCodium (open-source VS Code build) — the UI test drives it via Playwright's
       # Electron API, which attaches to any Electron binary (no ChromeDriver matching).
-      - run: |
-          VER=$(curl -fsSL https://api.github.com/repos/VSCodium/vscodium/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')
+      # The token avoids the API's low per-IP rate limit for anonymous calls (HTTP 403).
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/VSCodium/vscodium/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')
           curl -fsSL -o /tmp/codium.tar.gz "https://github.com/VSCodium/vscodium/releases/download/${VER}/VSCodium-linux-x64-${VER}.tar.gz"
           mkdir -p /tmp/codium && tar -xzf /tmp/codium.tar.gz -C /tmp/codium
           echo "CODIUM_BIN=/tmp/codium/codium" >> "$GITHUB_ENV"

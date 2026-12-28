@@ -50,7 +50,10 @@ function seedWorkspace(): string {
     hasBut = false;
   }
   if (hasBut) {
-    execFileSync('but', ['setup', '--init'], { cwd: dir, stdio: 'ignore' });
+    // Applying a branch is what checks out gitbutler/workspace. Without --json, `but` also
+    // starts a background sync that can fail the apply with "database is locked".
+    git('branch', 'seed');
+    execFileSync('but', ['apply', 'seed', '--json'], { cwd: dir, stdio: 'ignore' });
     fs.appendFileSync(path.join(dir, 'a.txt'), 'a working-tree change\n');
   }
   return dir;

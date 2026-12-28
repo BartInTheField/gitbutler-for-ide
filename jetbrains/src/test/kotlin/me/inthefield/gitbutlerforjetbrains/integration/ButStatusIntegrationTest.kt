@@ -98,11 +98,11 @@ class ButStatusIntegrationTest {
         return result.stdout
     }
 
-    /** Creates a fresh, isolated repo dir bootstrapped with `but setup --init`. */
+    /** Creates a fresh, isolated repo dir bootstrapped with `but init --commit`. */
     private fun freshRepo(name: String): String {
         val dir = "/work/$name"
         exec("/", "rm -rf '$dir' && mkdir -p '$dir'")
-        exec(dir, "but setup --init")
+        exec(dir, "but init --commit")
         return dir
     }
 
@@ -139,7 +139,7 @@ class ButStatusIntegrationTest {
 
         val s = status(repo)
 
-        // Observed on but 0.21.0: `but setup --init` creates NO default stack.
+        // Observed on but 0.23.7: `but init --commit` creates NO default stack.
         assertTrue("expected no uncommitted changes", s.uncommittedChanges.isEmpty())
         assertTrue("expected no stacks", s.stacks.isEmpty())
         assertTrue("expected no branches", s.branches.isEmpty())
@@ -358,7 +358,7 @@ class ButStatusIntegrationTest {
         exec(repo, "but branch new bottom")
         exec(repo, "echo b > b.txt")
         commitAll(repo, "bottom", "bottom commit")
-        exec(repo, "but branch new top --anchor bottom")
+        exec(repo, "but branch new top --above bottom")
         exec(repo, "echo t > t.txt")
         commitAll(repo, "top", "top commit")
 
@@ -473,9 +473,9 @@ class ButStatusIntegrationTest {
     fun pull_onFreshWorkspace_succeedsAndReportsUpToDate() {
         val repo = freshRepo("pull")
 
-        // `but setup --init` wires a local `gb-local` remote, so pull needs no network and
-        // is up to date. Exercised through the plugin's own ButCommands.pull(); exec() asserts
-        // exit 0, so this validates the pull command contract end-to-end.
+        // `but init --commit` creates no remote, so pull needs no network and is up to date.
+        // Exercised through the plugin's own ButCommands.pull(); exec() asserts exit 0, so
+        // this validates the pull command contract end-to-end.
         val out = but(repo, ButCommands.pull())
         assertTrue("pull output should report up_to_date: $out", out.contains("up_to_date"))
     }

@@ -18,6 +18,7 @@ release body.
   `ws`, `js-yaml`, `qs` and others). CI and release now run on Node 24, which vsce 4 and
   testcontainers 12 require.
 - Update `semver` to 7.8.6 (GHSA-rfgr-cjwv-66j6) and run the e2e container on Node 24, like CI.
+- Seed the e2e and UI test workspaces with `but apply`: `but` 0.23 removed `but setup --init`.
 
 ## 2026.9.23.2 - 2026-09-23
 
